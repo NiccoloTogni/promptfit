@@ -6,6 +6,7 @@
     "name": "Niccolò Togni"
   },
   "homepage": "https://github.com/NiccoloTogni/promptfit",
+  "license": "MIT",
   "keywords": [
     "prompt-optimization",
     "prompt-engineering",

@@ -56,5 +56,8 @@ DSPy = MIPRO = Bayesian was independently **confirmed with primary sources** (ds
 
 ## Open item
 
-- **The 2025 paper PromptForge (the library) was based on** — the user will supply this citation; it is
-  the most important primary reference for `lineage.md`. Currently `[CITATION NEEDED]`.
+- ~~**The 2025 paper PromptForge (the library) was based on**~~ — resolved 2026-07-23: Chen et al.
+  (2025), "Evaluation of Prompt Engineering on the Performance of a Large Language Model in Document
+  Information Extraction," *Electronics* 14(11), 2145
+  ([doi:10.3390/electronics14112145](https://doi.org/10.3390/electronics14112145)). Full citation in
+  `skills/promptfit/references/lineage.md`.

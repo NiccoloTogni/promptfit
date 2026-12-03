@@ -72,7 +72,8 @@ Stated plainly to the user (3-line summary at step 0) and written into each proj
   examples and rewrites the prompt; accept/reject on a validation score.
 - **Prior art, named:** ProTeGi/APO (EMNLP 2023 — the method's ancestor), TextGrad / OPRO / GEPA
   (siblings), **DSPy / MIPROv2** (the Bayesian-optimization one), and the 2025 paper prompt-forge was
-  based on — **[CITATION NEEDED — user to provide]**.
+  based on — **Chen et al. (2025), *Electronics* 14(11), 2145** (full citation in
+  `skills/promptfit/references/lineage.md`).
 - **Already-occupied niches:** Anthropic's first-party `skill-creator` (Improve mode), and
   GEPA / SkillOpt / community `prompt-optimizer` skills — all of which tune *an agent's own skill.md*.
 - **What's different here:** trains a **portable, provider-agnostic system prompt as the deliverable**
@@ -265,4 +266,7 @@ the trained prompt on a fresh input immediately as a final check.
 
 ## Open items
 
-- **2025 paper citation** for `lineage.md` / `LINEAGE.md` — user to provide (marked `[CITATION NEEDED]`).
+- ~~**2025 paper citation** for `lineage.md` / `LINEAGE.md`~~ — resolved 2026-07-23: Chen et al.
+  (2025), *Electronics* 14(11), 2145
+  ([doi:10.3390/electronics14112145](https://doi.org/10.3390/electronics14112145)); see
+  `skills/promptfit/references/lineage.md`.

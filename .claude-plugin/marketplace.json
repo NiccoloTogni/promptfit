@@ -1,5 +1,6 @@
 {
   "name": "promptfit",
+  "description": "PromptFit — a Claude Code plugin that fits a portable, provider-agnostic system prompt to your labeled input→output examples.",
   "owner": {
     "name": "Niccolò Togni"
   },

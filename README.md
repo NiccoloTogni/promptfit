@@ -19,7 +19,10 @@ and **flexible ingestion** (bring your data however it is). See `references/line
 
 ## Install
 
-- **Plugin:** add this repo as a plugin marketplace in Claude Code, then `/plugin install promptfit`.
+- **Plugin (Claude Code 2.1.275 or later), one step:**
+  `/plugin install promptfit --marketplace NiccoloTogni/promptfit`
+- **Plugin (older Claude Code):** `/plugin marketplace add NiccoloTogni/promptfit`, then
+  `/plugin install promptfit@promptfit`.
 - **Copy-in:** copy `skills/promptfit/` into `~/.claude/skills/`.
 
 Then run `/promptfit` and point it at a folder of labeled examples.
@@ -33,3 +36,7 @@ dataset — the score trajectory (0.875 → 1.0), what the optimizer learned, an
 
 Core path needs only Claude Code. Deterministic scoring uses the ambient Python 3 (stdlib only);
 if Python is unavailable it falls back to careful inline scoring (flagged as less reproducible).
+
+## License
+
+[MIT](LICENSE)
