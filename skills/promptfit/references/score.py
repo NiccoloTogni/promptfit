@@ -12,8 +12,8 @@ is one-subdir-per-example, flatten it into id-keyed files first (see references/
 
 Prints a JSON summary to stdout:
 {"mode":..., "mean": <float 0..1>, "n": <int>, "per_example": {stem: score, ...}, "warnings": [...]}
-"warnings" is non-empty when the match looks suspicious (ignored subdirs, missing preds, n=0); those
-same warnings are also printed to stderr. Read them before trusting "mean".
+"warnings" is non-empty when the match looks suspicious (ignored subdirs in --gold or --pred, missing
+preds, n=0); those same warnings are also printed to stderr. Read them before trusting "mean".
 Exit code 0 always (scoring is not a failure); an unreadable or unparseable item yields score 0.
 """
 import argparse
@@ -85,14 +85,16 @@ def main() -> int:
     pred_by_stem = {p.stem: p for p in pred_dir.glob("*") if p.is_file()}
 
     # Guard against silently scoring the wrong thing (e.g. a subdir-per-example dataset
-    # pointed at directly, which matches 0 real examples yet would otherwise look like a clean run).
+    # pointed at directly, which matches 0 real examples yet would otherwise look like a clean run,
+    # or predictions written as outputs/<id>/<file> next to stale flat files).
     warnings = []
-    ignored_subdirs = [p.name for p in gold_dir.glob("*") if p.is_dir()]
-    if ignored_subdirs:
-        warnings.append(
-            f"{len(ignored_subdirs)} subdirectory(ies) in --gold were ignored; score.py compares "
-            "FLAT id-keyed files (e.g. gold/ex04.json). Flatten the dataset before scoring."
-        )
+    for flag, d, example in (("--gold", gold_dir, "gold/ex04.json"), ("--pred", pred_dir, "outputs/ex04.json")):
+        ignored_subdirs = sorted(p.name for p in d.glob("*") if p.is_dir())
+        if ignored_subdirs:
+            warnings.append(
+                f"{len(ignored_subdirs)} subdirectory(ies) in {flag} were ignored: {ignored_subdirs[:10]}; "
+                f"score.py compares FLAT id-keyed files (e.g. {example}). Flatten them before scoring."
+            )
     missing = sorted(s for s in gold_by_stem if s not in pred_by_stem)
     if missing:
         warnings.append(f"{len(missing)} gold example(s) had no matching --pred file (scored 0): {missing[:10]}")

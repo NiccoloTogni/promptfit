@@ -45,4 +45,11 @@ warn=$(python3 skills/promptfit/references/score.py --mode json_field --pred exa
 echo "$warn" | grep -q 'WARNING' || { echo "score.py subdir-guard FAILED: expected a WARNING, got: $warn"; exit 1; }
 echo "score.py subdir-guard OK"
 
+# regression guard: a subdir in --pred (e.g. outputs/ex04/output.json) must be flagged too, even when
+# every gold file still has a flat pred match and no other warning would fire
+mkdir -p "$tmp/pred/y"; printf '{"a":1,"b":2}' > "$tmp/pred/y/output.json"
+warn=$(python3 skills/promptfit/references/score.py --mode json_field --pred "$tmp/pred" --gold "$tmp/gold" 2>&1 >/dev/null)
+echo "$warn" | grep -q 'in --pred were ignored' || { echo "score.py pred-subdir-guard FAILED: expected a --pred WARNING, got: $warn"; exit 1; }
+echo "score.py pred-subdir-guard OK"
+
 echo "ALL CHECKS PASSED"
